@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlowFit — Elevate Your Fitness</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: { primary: '#0B0F1A', secondary: '#111827' },
+            neon: { purple: '#7F5AF0', blue: '#3A86FF', pink: '#FF006E' },
+            text: { primary: '#FFFFFF', secondary: '#A0A3BD' }
+          },
+          fontFamily: {
+            sora: ['Sora', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="font-inter bg-bg-primary text-text-primary overflow-x-hidden">
+
+  <!-- Floating Blobs Background -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#" class="nav-logo flex items-center gap-2.5">
+        <div class="w-10 h-10 flex items-center justify-center rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 shadow-lg shadow-pink-500/40">
+          <i class="fa-solid fa-bolt text-white text-sm"></i>
+        </div>
+        <span class="text-xl font-bold tracking-wide text-white">Glow<span class="text-pink-500">Fit</span></span>
+      </a>
+
+      <!-- Nav Links -->
+      <div class="hidden md:flex items-center gap-4 text-sm font-medium">
+        <button class="nav-shake-btn" onclick="location.href='#how-it-works'"><span>How It Works</span></button>
+        <button class="nav-shake-btn" onclick="location.href='#programs'"><span>Programs</span></button>
+        <button class="nav-shake-btn" onclick="location.href='#analytics'"><span>Analytics</span></button>
+        <button class="nav-shake-btn" onclick="location.href='#testimonials'"><span>Reviews</span></button>
+        <button class="nav-shake-btn" onclick="location.href='#pricing'"><span>Pricing</span></button>
+      </div>
+
+      <!-- CTA -->
+      <div class="flex items-center gap-3">
+        <a href="#pricing" class="nav-cta-btn">Get Started</a>
+        <a href="login.html" class="nav-cta-btn">Logout</a>
+        <button id="menu-toggle" class="md:hidden text-gray-300 hover:text-white">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden mx-4 mb-4 rounded-2xl p-6" style="background:rgba(15,5,30,0.95);border:1px solid rgba(255,255,255,0.08);backdrop-filter:blur(20px);">
+      <ul class="flex flex-col gap-4 text-sm font-medium">
+        <li><a href="#how-it-works" class="nav-pill block">How It Works</a></li>
+        <li><a href="#programs" class="nav-pill block">Programs</a></li>
+        <li><a href="#analytics" class="nav-pill block">Analytics</a></li>
+        <li><a href="#testimonials" class="nav-pill block">Reviews</a></li>
+        <li><a href="#pricing" class="nav-pill block">Pricing</a></li>
+        <li><a href="#pricing" class="nav-cta-btn block text-center mt-2">Get Started</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden">
+    <!-- Radial glow behind left content -->
+    <div class="hero-left-glow"></div>
+    <canvas id="hero-canvas" class="absolute inset-0 w-full h-full opacity-30"></canvas>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-8 items-center w-full">
+      <div class="hero-left" data-aos="fade-up">
+
+        <h1 class="hero-title">
+          <span class="hero-title-outline">Train Smarter.</span>
+          <span class="hero-gradient-text">Glow Stronger.</span>
+        </h1>
+
+        <div class="hero-buttons" data-aos="fade-up" data-aos-delay="150">
+          <a href="#pricing" class="star-btn">
+            <div id="container-stars"><div id="stars"></div></div>
+            <strong><i class="fa-solid fa-rocket mr-2"></i>START FREE TRIAL</strong>
+            <div id="glow"><div class="circle"></div><div class="circle"></div></div>
+          </a>
+          <a href="#programs" class="star-btn">
+            <div id="container-stars"><div id="stars"></div></div>
+            <strong><i class="fa-solid fa-play mr-2"></i>WATCH DEMO</strong>
+            <div id="glow"><div class="circle"></div><div class="circle"></div></div>
+          </a>
+        </div>
+
+        <div class="hero-stats" data-aos="fade-up" data-aos-delay="250">
+          <div>
+            <h2 class="counter" data-target="500">0</h2>
+            <span>K+ Users</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div>
+            <h2 class="counter" data-target="200">0</h2>
+            <span>Workouts</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div>
+            <h2 class="counter" data-target="98">0</h2>
+            <span>% Satisfaction</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual — Spline 3D Robot -->
+      <div class="relative flex justify-center items-center" data-aos="zoom-in" data-aos-delay="200">
+        <div class="spline-wrapper">
+          <iframe src='https://my.spline.design/genkubgreetingrobot-XDmCBaWkwUspZke1t2LjkpTQ/' frameborder='0' width='100%' height='100%'></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-text-secondary animate-bounce">
+      <span class="text-xs">Scroll</span>
+      <i class="fa-solid fa-chevron-down text-xs"></i>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section id="how-it-works" class="py-20 relative z-10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-14">
+        <h2 class="section-title font-syne" data-aos="fade-up" data-aos-delay="100">
+          Achieve More in <span class="hero-gradient-text" style="display:inline;line-height:inherit;filter:drop-shadow(0 0 20px rgba(255,0,150,0.5))">3 Simple Steps</span>
+        </h2>
+        <p class="section-subtitle-big" data-aos="fade-up" data-aos-delay="200">
+          Follow a smart, AI-powered fitness journey designed to track, guide, and transform your progress.
+        </p>
+      </div>
+
+      <div class="flex flex-col md:flex-row justify-center items-center gap-8 w-full">
+
+        <!-- Step 01 -->
+        <div class="hiw-stack-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="hiw-card-info">
+            <div class="hiw-step-badge">01</div>
+            <div class="hiw-svg-icon" style="color:#7F5AF0;">
+              <i class="fa-solid fa-clipboard-list"></i>
+            </div>
+            <h3 class="hiw-title">Track Your Progress</h3>
+            <p class="hiw-desc">Log workouts, calories, and daily progress in real-time.</p>
+          </div>
+        </div>
+
+        <!-- Step 02 -->
+        <div class="hiw-stack-card" data-aos="fade-up" data-aos-delay="120">
+          <div class="hiw-card-info">
+            <div class="hiw-step-badge">02</div>
+            <div class="hiw-svg-icon" style="color:#3A86FF;">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+            <h3 class="hiw-title">Get AI Coaching</h3>
+            <p class="hiw-desc">Receive personalized workout plans and smart insights.</p>
+          </div>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="hiw-stack-card" data-aos="fade-up" data-aos-delay="240">
+          <div class="hiw-card-info">
+            <div class="hiw-step-badge">03</div>
+            <div class="hiw-svg-icon" style="color:#FF006E;">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h3 class="hiw-title">Achieve Your Goals</h3>
+            <p class="hiw-desc">Stay consistent and reach your fitness goals faster.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WORKOUT PROGRAMS ===== -->
+  <section id="programs" class="py-14 relative z-10" style="overflow-x: hidden;">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-6">
+        <h2 class="section-title font-syne" data-aos="fade-up" data-aos-delay="100">Workout Programs for <span class="hero-gradient-text">Every Goal</span></h2>
+        <p class="section-subtitle-big" data-aos="fade-up" data-aos-delay="200">Structured plans built by world-class trainers, tailored to your fitness level.</p>
+      </div>
+
+      <!-- 3D Rotating Carousel -->
+      <div class="carousel-wrapper" data-aos="fade-up" data-aos-delay="200">
+        <div class="carousel-inner" style="--quantity: 8;">
+
+          <div class="carousel-card" style="--index: 0; --color-card: 127, 90, 240;">
+            <div class="carousel-img">
+              <i class="fa-solid fa-fire text-4xl mb-3" style="color: rgba(127,90,240,0.9)"></i>
+              <span class="carousel-badge">Beginner</span>
+              <h3>Fat Burn Ignite</h3>
+              <p>High-intensity cardio circuits to torch calories and boost metabolism.</p>
+              <div class="carousel-meta">
+                <span><i class="fa-solid fa-clock"></i> 8 Weeks</span>
+                <span><i class="fa-solid fa-fire"></i> High</span>
+              </div>
+              <button class="carousel-btn">Start Program</button>
+            </div>
+          </div>
+
+          <div class="carousel-card" style="--index: 1; --color-card: 58, 134, 255;">
+            <div class="carousel-img">
+              <i class="fa-solid fa-dumbbell text-4xl mb-3" style="color: rgba(58,134,255,0.9)"></i>
+              <span class="carousel-badge">Intermediate</span>
+              <h3>Muscle Builder Pro</h3>
+              <p>Progressive overload strength training to build lean muscle and power.</p>
+              <div class="carousel-meta">
+                <span><i class="fa-solid fa-clock"></i> 12 Weeks</span>
+                <span><i class="fa-solid fa-fire"></i> Medium</span>
+              </div>
+              <button class="carousel-btn">Start Program</button>
+            </div>
+          </div>
+
+          <div class="carousel-card" style="--index: 2; --color-card: 255, 0, 110;">
+            <div class="carousel-img">
+              <i class="fa-solid fa-person-running text-4xl mb-3" style="color: rgba(255,0,110,0.9)"></i>
+              <span class="carousel-badge">Advanced</span>
+              <h3>Athlete Elite</h3>
+              <p>Elite-level training combining strength, speed, and endurance.</p>
+              <div class="carousel-meta">
+                <span><i class="fa-solid fa-clock"></i> 16 Weeks</span>
+                <span><i class="fa-solid fa-fire"></i> Extreme</span>
+              </div>
+              <button class="carousel-btn">Start Program</button>
+            </div>
+          </div>
+
+          <div class="carousel-card" style="--index: 3; --color-card: 100, 220, 180;">
+            <div class="carousel-img">
+              <i class="fa-solid fa-spa text-4xl mb-3" style="color: rgba(100,220,180,0.9)"></i>
+              <span class="carousel-badge">All Levels</span>
+              <h3>Zen Flow Yoga</h3>
+              <p>Mindful movement and breathwork for flexibility and mental clarity.</p>
+              <div class="carousel-meta">
+                <span><i class="fa-solid fa-clock"></i> 6 Weeks</span>
+                <span><i class="fa-solid fa-fire"></i> Low</span>
+              </div>
+              <button class="carousel-btn">Start Program</button>
+            </div>
+          </div>
+
+          <div class="carousel-card" style="--index: 4; --color-card: 252, 208, 142;">
+            <div class="carousel-img">
+              <i class="fa-solid fa-heart-pulse text-4xl mb-3" style="color: rgba(252,208,142,0.9)"></i>
+              <span class="carousel-badge">Beginner</span>
+              <h3>Cardio Core</h3>
+              <p>Strengthen your core while improving cardiovascular endurance daily.</p>
+              <div class="carousel-meta">
+                <span><i class="fa-solid fa-clock"></i> 6 Weeks</span>
+                <span><i class="fa-solid fa-fire"></i> Medium</span>
+              </div>
+              <button class="carousel-btn">Start Program</button>
+            </div>
+          </div>
+
+          <div class="carousel-card" style="--index: 5; --color-card: 204, 142, 252;">
+            <div class="carousel-img">
+              <i class="fa-solid fa-bolt text-4xl mb-3" style="color: rgba(204,142,252,0.9)"></i>
+              <span class="carousel-badge">Advanced</span>
+              <h3>Power HIIT</h3>
+              <p>Explosive interval training for maximum calorie burn and power output.</p>
+              <div class="carousel-meta">
+                <span><i class="fa-solid fa-clock"></i> 10 Weeks</span>
+                <span><i class="fa-solid fa-fire"></i> Extreme</span>
+              </div>
+              <button class="carousel-btn">Start Program</button>
+            </div>
+          </div>
+
+          <div class="carousel-card" style="--index: 6; --color-card: 142, 249, 252;">
+            <div class="carousel-img">
+              <i class="fa-solid fa-person-swimming text-4xl mb-3" style="color: rgba(142,249,252,0.9)"></i>
+              <span class="carousel-badge">All Levels</span>
+              <h3>Aqua Fit</h3>
+              <p>Low-impact water resistance training for joints, strength and recovery.</p>
+              <div class="carousel-meta">
+                <span><i class="fa-solid fa-clock"></i> 8 Weeks</span>
+                <span><i class="fa-solid fa-fire"></i> Low</span>
+              </div>
+              <button class="carousel-btn">Start Program</button>
+            </div>
+          </div>
+
+          <div class="carousel-card" style="--index: 7; --color-card: 252, 142, 142;">
+            <div class="carousel-img">
+              <i class="fa-solid fa-medal text-4xl mb-3" style="color: rgba(252,142,142,0.9)"></i>
+              <span class="carousel-badge">Intermediate</span>
+              <h3>Endurance Run</h3>
+              <p>Build stamina and pace with structured running plans for all distances.</p>
+              <div class="carousel-meta">
+                <span><i class="fa-solid fa-clock"></i> 14 Weeks</span>
+                <span><i class="fa-solid fa-fire"></i> High</span>
+              </div>
+              <button class="carousel-btn">Start Program</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ANALYTICS SECTION ===== -->
+  <section id="analytics" class="py-14 relative z-10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-8">
+        <h2 class="section-title font-syne" data-aos="fade-up" data-aos-delay="100">Data-Driven <span class="hero-gradient-text">Performance</span></h2>
+        <p class="section-subtitle-big" data-aos="fade-up" data-aos-delay="200">Visualize your progress with beautiful, real-time charts and insights.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+
+        <!-- Bar Chart -->
+        <div class="lg:col-span-2 rounded-3xl p-8 border border-white/10 bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-xl shadow-2xl shadow-purple-900/20 relative overflow-hidden" data-aos="fade-right">
+          <!-- glow orb -->
+          <div class="absolute -top-10 -left-10 w-48 h-48 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="flex items-center justify-between mb-6 relative z-10">
+            <div>
+              <h3 class="font-bold text-lg text-white">Weekly Activity</h3>
+              <p class="text-white/40 text-sm mt-0.5">Calories burned this week</p>
+            </div>
+            <div class="flex gap-2">
+              <button class="chart-tab active text-xs px-3 py-1.5 rounded-lg">Week</button>
+              <button class="chart-tab text-xs px-3 py-1.5 rounded-lg">Month</button>
+              <button class="chart-tab text-xs px-3 py-1.5 rounded-lg">Year</button>
+            </div>
+          </div>
+          <div class="chart-bar-container relative z-10">
+            <canvas id="activityChart"></canvas>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Donut Chart -->
+          <div class="rounded-3xl p-6 border border-white/10 bg-gradient-to-br from-pink-900/10 to-purple-900/10 backdrop-blur-xl shadow-xl shadow-pink-900/10 relative overflow-hidden" data-aos="fade-left" data-aos-delay="100">
+            <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-pink-500/10 rounded-full blur-2xl pointer-events-none"></div>
+            <h3 class="font-bold mb-4 text-white relative z-10">Workout Split</h3>
+            <div class="chart-donut-container relative z-10">
+              <canvas id="splitChart"></canvas>
+            </div>
+          </div>
+
+          <!-- This Week Stats -->
+          <div class="rounded-3xl p-6 border border-white/10 bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-xl shadow-xl relative overflow-hidden" data-aos="fade-left" data-aos-delay="200">
+            <div class="absolute -top-6 -right-6 w-28 h-28 bg-blue-500/10 rounded-full blur-2xl pointer-events-none"></div>
+            <h3 class="font-bold mb-5 text-white relative z-10 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 inline-block"></span>
+              This Week
+            </h3>
+            <div class="space-y-4 relative z-10">
+              <div class="flex items-center justify-between group">
+                <span class="text-sm text-white/50 group-hover:text-white/80 transition-colors">Workouts</span>
+                <span class="font-bold text-purple-400 bg-purple-500/10 px-3 py-0.5 rounded-full text-sm">5 / 6</span>
+              </div>
+              <div class="w-full h-px bg-white/5"></div>
+              <div class="flex items-center justify-between group">
+                <span class="text-sm text-white/50 group-hover:text-white/80 transition-colors">Total Time</span>
+                <span class="font-bold text-blue-400 bg-blue-500/10 px-3 py-0.5 rounded-full text-sm">4h 20m</span>
+              </div>
+              <div class="w-full h-px bg-white/5"></div>
+              <div class="flex items-center justify-between group">
+                <span class="text-sm text-white/50 group-hover:text-white/80 transition-colors">Calories</span>
+                <span class="font-bold text-pink-400 bg-pink-500/10 px-3 py-0.5 rounded-full text-sm">3,840</span>
+              </div>
+              <div class="w-full h-px bg-white/5"></div>
+              <div class="flex items-center justify-between group">
+                <span class="text-sm text-white/50 group-hover:text-white/80 transition-colors">Avg Heart Rate</span>
+                <span class="font-bold text-yellow-400 bg-yellow-500/10 px-3 py-0.5 rounded-full text-sm">132 bpm</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section id="testimonials" class="py-14 relative z-10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-8">
+        <h2 class="section-title font-syne" data-aos="fade-up" data-aos-delay="100">Real People, <span class="hero-gradient-text">Real Results</span></h2>
+      </div>
+
+      <div class="testi-cards" data-aos="fade-up" data-aos-delay="200">
+
+        <div class="testi-card red">
+          <div class="testi-glow"></div>
+          <div class="flex gap-1 mb-4">
+            <i class="fa-solid fa-star text-yellow-400"></i><i class="fa-solid fa-star text-yellow-400"></i><i class="fa-solid fa-star text-yellow-400"></i><i class="fa-solid fa-star text-yellow-400"></i><i class="fa-solid fa-star text-yellow-400"></i>
+          </div>
+          <p class="tip">"GlowFit completely transformed my approach to fitness. The AI coach feels like having a personal trainer in my pocket. Lost 18kg in 4 months!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background: linear-gradient(135deg,#7F5AF0,#FF006E)">S</div>
+            <div>
+              <p class="second-text font-semibold text-white">Sarah M.</p>
+              <p class="second-text" style="font-size:0.6em;color:var(--text-secondary)">Marathon Runner • NYC</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card blue">
+          <div class="testi-glow"></div>
+          <div class="flex gap-1 mb-4">
+            <i class="fa-solid fa-star text-yellow-400"></i><i class="fa-solid fa-star text-yellow-400"></i><i class="fa-solid fa-star text-yellow-400"></i><i class="fa-solid fa-star text-yellow-400"></i><i class="fa-solid fa-star text-yellow-400"></i>
+          </div>
+          <p class="tip">"The analytics dashboard is insane. I can see exactly where I'm improving and where I need to push harder. Best fitness app I've ever used."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background: linear-gradient(135deg,#3A86FF,#7F5AF0)">J</div>
+            <div>
+              <p class="second-text font-semibold text-white">James K.</p>
+              <p class="second-text" style="font-size:0.6em;color:var(--text-secondary)">Powerlifter • London</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card green">
+          <div class="testi-glow"></div>
+          <div class="flex gap-1 mb-4">
+            <i class="fa-solid fa-star text-yellow-400"></i><i class="fa-solid fa-star text-yellow-400"></i><i class="fa-solid fa-star text-yellow-400"></i><i class="fa-solid fa-star text-yellow-400"></i><i class="fa-solid fa-star text-yellow-400"></i>
+          </div>
+          <p class="tip">"I've tried every fitness app out there. GlowFit is on another level. The UI is gorgeous, the programs are legit, and the community keeps me accountable."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background: linear-gradient(135deg,#FF006E,#7F5AF0)">A</div>
+            <div>
+              <p class="second-text font-semibold text-white">Aisha R.</p>
+              <p class="second-text" style="font-size:0.6em;color:var(--text-secondary)">CrossFit Athlete • Dubai</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section id="pricing" class="py-14 relative z-10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-8">
+        <h2 class="section-title font-syne" data-aos="fade-up" data-aos-delay="100">Simple, <span class="hero-gradient-text">Transparent</span> Pricing</h2>
+        <p class="text-text-secondary max-w-xl mx-auto mt-4" data-aos="fade-up" data-aos-delay="200">No hidden fees. Cancel anytime. Start free.</p>
+
+        <!-- Toggle -->
+        <div class="flex items-center justify-center gap-4 mt-8" data-aos="fade-up" data-aos-delay="300">
+          <span class="text-sm font-medium">Monthly</span>
+          <button id="billing-toggle" class="w-14 h-7 bg-neon-purple/30 rounded-full relative transition-all border border-neon-purple/50">
+            <div id="toggle-dot" class="w-5 h-5 bg-neon-purple rounded-full absolute top-1 left-1 transition-all duration-300"></div>
+          </button>
+          <span class="text-sm font-medium">Annual <span class="text-neon-purple text-xs ml-1">Save 40%</span></span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Free -->
+        <div class="glass-card rounded-3xl p-8" data-aos="fade-up" data-aos-delay="0">
+          <div class="mb-6">
+            <p class="text-text-secondary text-sm font-medium mb-2">Starter</p>
+            <div class="flex items-end gap-1">
+              <span class="text-5xl font-black">$0</span>
+              <span class="text-text-secondary mb-2">/mo</span>
+            </div>
+            <p class="text-text-secondary text-sm mt-2">Perfect for getting started</p>
+          </div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-sm"><i class="fa-solid fa-check text-neon-purple w-4"></i>10 workouts/month</li>
+            <li class="flex items-center gap-3 text-sm"><i class="fa-solid fa-check text-neon-purple w-4"></i>Basic analytics</li>
+            <li class="flex items-center gap-3 text-sm"><i class="fa-solid fa-check text-neon-purple w-4"></i>Community access</li>
+            <li class="flex items-center gap-3 text-sm text-text-secondary"><i class="fa-solid fa-xmark text-white/20 w-4"></i>AI Coach</li>
+            <li class="flex items-center gap-3 text-sm text-text-secondary"><i class="fa-solid fa-xmark text-white/20 w-4"></i>Nutrition planner</li>
+          </ul>
+          <button class="btn-ghost w-full py-3 text-sm">Get Started Free</button>
+        </div>
+
+        <!-- Pro (Featured) -->
+        <div class="pricing-featured glass-card rounded-3xl p-8 relative" data-aos="fade-up" data-aos-delay="100">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+            <span class="bg-gradient-to-r from-neon-purple to-neon-pink text-white text-xs font-bold px-4 py-1.5 rounded-full">Most Popular</span>
+          </div>
+          <div class="mb-6">
+            <p class="text-neon-purple text-sm font-medium mb-2">Pro</p>
+            <div class="flex items-end gap-1">
+              <span class="text-5xl font-black price-monthly">$19</span>
+              <span class="text-5xl font-black price-annual hidden">$11</span>
+              <span class="text-text-secondary mb-2">/mo</span>
+            </div>
+            <p class="text-text-secondary text-sm mt-2">For serious fitness enthusiasts</p>
+          </div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-sm"><i class="fa-solid fa-check text-neon-purple w-4"></i>Unlimited workouts</li>
+            <li class="flex items-center gap-3 text-sm"><i class="fa-solid fa-check text-neon-purple w-4"></i>Advanced analytics</li>
+            <li class="flex items-center gap-3 text-sm"><i class="fa-solid fa-check text-neon-purple w-4"></i>AI Personal Coach</li>
+            <li class="flex items-center gap-3 text-sm"><i class="fa-solid fa-check text-neon-purple w-4"></i>Nutrition planner</li>
+            <li class="flex items-center gap-3 text-sm"><i class="fa-solid fa-check text-neon-purple w-4"></i>Wearable sync</li>
+          </ul>
+          <button class="btn-primary w-full py-3 text-sm">Start 7-Day Free Trial</button>
+        </div>
+
+        <!-- Elite -->
+        <div class="glass-card rounded-3xl p-8" data-aos="fade-up" data-aos-delay="200">
+          <div class="mb-6">
+            <p class="text-text-secondary text-sm font-medium mb-2">Elite</p>
+            <div class="flex items-end gap-1">
+              <span class="text-5xl font-black price-monthly">$49</span>
+              <span class="text-5xl font-black price-annual hidden">$29</span>
+              <span class="text-text-secondary mb-2">/mo</span>
+            </div>
+            <p class="text-text-secondary text-sm mt-2">For athletes and professionals</p>
+          </div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-sm"><i class="fa-solid fa-check text-neon-pink w-4"></i>Everything in Pro</li>
+            <li class="flex items-center gap-3 text-sm"><i class="fa-solid fa-check text-neon-pink w-4"></i>1-on-1 coach sessions</li>
+            <li class="flex items-center gap-3 text-sm"><i class="fa-solid fa-check text-neon-pink w-4"></i>Custom meal plans</li>
+            <li class="flex items-center gap-3 text-sm"><i class="fa-solid fa-check text-neon-pink w-4"></i>Priority support</li>
+            <li class="flex items-center gap-3 text-sm"><i class="fa-solid fa-check text-neon-pink w-4"></i>Early feature access</li>
+          </ul>
+          <button class="btn-ghost w-full py-3 text-sm">Get Elite</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA SECTION ===== -->
+  <section id="cta" class="py-24 relative z-10">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <div class="glass-card rounded-3xl p-12 md:p-16 relative overflow-hidden" data-aos="zoom-in">
+        <div class="absolute inset-0 bg-gradient-to-br from-neon-purple/10 to-neon-pink/10"></div>
+        <div class="absolute -top-20 -right-20 w-64 h-64 bg-neon-purple/20 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-neon-pink/20 rounded-full blur-3xl"></div>
+        <div class="relative z-10">
+          <span class="section-badge mb-6 inline-block">Start Today</span>
+          <h2 class="text-4xl md:text-5xl font-black font-syne mb-6">Ready to <span class="hero-gradient-text">Glow Up?</span></h2>
+          <p class="text-text-secondary text-lg mb-10 max-w-xl mx-auto">Join 500,000+ athletes already transforming their bodies with GlowFit. Your best self is one tap away.</p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="#pricing" class="btn-primary px-10 py-4 text-base font-semibold">
+              <i class="fa-solid fa-rocket mr-2"></i>Start Free Trial
+            </a>
+            <a href="#features" class="btn-ghost px-10 py-4 text-base font-semibold">
+              Explore Features
+            </a>
+          </div>
+          <p class="text-text-secondary text-xs mt-6">No credit card required • Cancel anytime • 7-day free trial</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="relative z-10 border-t border-white/5 py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+        <div class="lg:col-span-2">
+          <a href="#" class="flex items-center gap-2 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-neon-purple to-neon-pink flex items-center justify-center">
+              <i class="fa-solid fa-bolt text-white text-sm"></i>
+            </div>
+            <span class="text-xl font-bold">Glow<span class="text-gradient">Fit</span></span>
+          </a>
+          <p class="text-text-secondary text-sm leading-relaxed max-w-xs">The AI-powered fitness platform that helps you train smarter, recover faster, and glow harder.</p>
+          <div class="flex gap-4 mt-6">
+            <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-semibold mb-4 text-sm">Product</h4>
+          <ul class="space-y-3 text-sm text-text-secondary">
+            <li><a href="#features" class="footer-link">Features</a></li>
+            <li><a href="#programs" class="footer-link">Programs</a></li>
+            <li><a href="#analytics" class="footer-link">Analytics</a></li>
+            <li><a href="#pricing" class="footer-link">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold mb-4 text-sm">Company</h4>
+          <ul class="space-y-3 text-sm text-text-secondary">
+            <li><a href="#" class="footer-link">About</a></li>
+            <li><a href="#" class="footer-link">Blog</a></li>
+            <li><a href="#" class="footer-link">Careers</a></li>
+            <li><a href="#" class="footer-link">Press</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold mb-4 text-sm">Support</h4>
+          <ul class="space-y-3 text-sm text-text-secondary">
+            <li><a href="#" class="footer-link">Help Center</a></li>
+            <li><a href="#" class="footer-link">Privacy Policy</a></li>
+            <li><a href="#" class="footer-link">Terms of Service</a></li>
+            <li><a href="#" class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-text-secondary text-sm">© 2026 GlowFit. All rights reserved.</p>
+        <p class="text-text-secondary text-sm">Made with <i class="fa-solid fa-heart text-neon-pink mx-1"></i> for athletes worldwide</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
